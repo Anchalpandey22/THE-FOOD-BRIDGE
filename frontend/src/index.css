@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1C5B0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8A98E;
+}
+
+/* Subtle leaflet container polish */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  z-index: 10;
+  border-radius: 1rem;
+}
+
+.custom-map-pin {
+  background: transparent;
+  border: none;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* Inputs & focus states */
+.fb-input {
+  @apply w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-emeraldBrand-600 focus:outline-none focus:ring-2 focus:ring-emeraldBrand-100;
+}
+
+.fb-label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500;
+}
+
+.fb-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldBrand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emeraldBrand-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.fb-btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-harvest-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-harvest-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.fb-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cream-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-cream-50 hover:border-cream-400 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.fb-card {
+  @apply rounded-2xl border border-cream-300/80 bg-white shadow-card;
+}

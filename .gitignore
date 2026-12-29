@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/app/ml_artifacts/*.joblib
+.env
+backend/.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+
+# IDE / OS
+.vscode/
+.DS_Store
