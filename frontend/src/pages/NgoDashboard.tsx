@@ -38,10 +38,11 @@ export const NgoDashboard: React.FC = () => {
   const [requirements, setRequirements] = useState<NGORequirement[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters
+  // Filters (default shows all cities / any distance)
   const [search, setSearch] = useState('');
+  const [cityFilter, setCityFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [maxDist, setMaxDist] = useState(25);
+  const [maxDist, setMaxDist] = useState(5000);
   const [minQty, setMinQty] = useState(0);
 
   // Requirement form
@@ -117,13 +118,20 @@ export const NgoDashboard: React.FC = () => {
     }
   };
 
+  const availableCities = Array.from(new Set(feed.map((d) => d.city).filter(Boolean))).sort();
+
   const filteredFeed = feed.filter((d) => {
+    if (cityFilter !== 'all' && d.city.toLowerCase() !== cityFilter.toLowerCase()) return false;
     if (categoryFilter !== 'all' && d.category !== categoryFilter) return false;
-    if (d.distance_km !== null && d.distance_km > maxDist) return false;
+    if (maxDist < 5000 && d.distance_km !== null && d.distance_km > maxDist) return false;
     if (d.quantity_kg < minQty) return false;
     if (search.trim()) {
       const q = search.toLowerCase();
-      if (!d.title.toLowerCase().includes(q) && !d.donor_name.toLowerCase().includes(q)) return false;
+      if (
+        !d.title.toLowerCase().includes(q) &&
+        !d.donor_name.toLowerCase().includes(q) &&
+        !d.city.toLowerCase().includes(q)
+      ) return false;
     }
     return true;
   });
@@ -177,16 +185,22 @@ export const NgoDashboard: React.FC = () => {
       {/* Feed Tab */}
       {tab === 'feed' && (
         <>
-          <div className="fb-card mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="fb-card mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-ink-400" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search food or donor..."
+                placeholder="Search food, donor, city..."
                 className="fb-input pl-9"
               />
             </div>
+            <select value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} className="fb-input">
+              <option value="all">All Cities ({availableCities.length})</option>
+              {availableCities.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
             <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="fb-input">
               <option value="all">All Categories</option>
               <option value="cooked_meals">Cooked Meals</option>
@@ -198,14 +212,14 @@ export const NgoDashboard: React.FC = () => {
             <div className="flex items-center gap-2 rounded-xl border border-cream-300 bg-white px-3 py-2 text-xs">
               <span className="shrink-0 font-semibold text-ink-500">Max km:</span>
               <input
-                type="range"
-                min={2}
-                max={40}
+                type="number"
+                min={1}
+                max={5000}
                 value={maxDist}
-                onChange={(e) => setMaxDist(Number(e.target.value))}
-                className="flex-1 accent-emeraldBrand-600"
+                onChange={(e) => setMaxDist(Number(e.target.value) || 5000)}
+                className="w-full text-right font-bold text-ink-900 focus:outline-none tabular-nums"
               />
-              <span className="w-8 text-right font-bold text-ink-900 tabular-nums">{maxDist}</span>
+              <span className="text-[10px] text-ink-400">{maxDist >= 5000 ? 'All' : 'km'}</span>
             </div>
             <div className="flex items-center gap-2 rounded-xl border border-cream-300 bg-white px-3 py-2 text-xs">
               <span className="shrink-0 font-semibold text-ink-500">Min kg:</span>
@@ -352,6 +366,10 @@ export const NgoDashboard: React.FC = () => {
           <LiveMap
             height="480px"
             donations={filteredFeed}
+            fitBoundsPoints={[
+              ...filteredFeed.map((d) => [d.latitude, d.longitude] as [number, number]),
+              ...(user && ngo ? [[user.latitude, user.longitude] as [number, number]] : []),
+            ]}
             ngos={
               user && ngo
                 ? [{ id: ngo.id, name: ngo.organization_name, type: ngo.ngo_type, verification_status: ngo.verification_status, address: user.address, latitude: user.latitude, longitude: user.longitude, capacity_servings: ngo.capacity_servings }]

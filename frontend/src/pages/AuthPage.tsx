@@ -5,7 +5,7 @@ import { BrandLogo } from '../components/ui/BrandLogo';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../components/ui/Toast';
 import { extractErrorMessage } from '../lib/api';
-import { BENGALURU_PRESETS } from '../lib/format';
+import { LocationPicker, GeoSelection } from '../components/LocationPicker';
 import { UserRole } from '../types';
 
 interface AuthPageProps {
@@ -34,8 +34,12 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [orgName, setOrgName] = useState('');
-  const [address, setAddress] = useState('');
-  const [preset, setPreset] = useState(BENGALURU_PRESETS[0]);
+  const [location, setLocation] = useState<GeoSelection>({
+    city: 'Delhi',
+    address: '',
+    latitude: 28.6139,
+    longitude: 77.209,
+  });
   const [donorType, setDonorType] = useState('restaurant');
   const [ngoType, setNgoType] = useState('food_bank');
   const [capacityServings, setCapacityServings] = useState(150);
@@ -59,10 +63,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
           full_name: fullName,
           phone,
           role,
-          address: address || `${preset.label}, Bengaluru`,
-          city: 'Bengaluru',
-          latitude: preset.lat,
-          longitude: preset.lon,
+          address: location.address || `${location.city}`,
+          city: location.city || 'India',
+          latitude: location.latitude,
+          longitude: location.longitude,
           organization_name: orgName || fullName,
           donor_type: donorType,
           ngo_type: ngoType,
@@ -339,31 +343,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
             )}
 
             {mode === 'register' && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="fb-label">Neighborhood Area</label>
-                  <select
-                    value={preset.label}
-                    onChange={(e) => {
-                      const found = BENGALURU_PRESETS.find((p) => p.label === e.target.value);
-                      if (found) setPreset(found);
-                    }}
-                    className="fb-input"
-                  >
-                    {BENGALURU_PRESETS.map((p) => (
-                      <option key={p.label} value={p.label}>{p.label}, Bengaluru</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="fb-label">Street Address</label>
-                  <input
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="Landmark / Building"
-                    className="fb-input"
-                  />
-                </div>
+              <div className="rounded-2xl border border-cream-300 bg-cream-50/70 p-3.5">
+                <LocationPicker
+                  value={location}
+                  onChange={setLocation}
+                  showMap={false}
+                  label="Your City / Area (Works Worldwide)"
+                />
               </div>
             )}
 

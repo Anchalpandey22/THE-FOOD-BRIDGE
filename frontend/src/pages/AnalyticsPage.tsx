@@ -165,7 +165,7 @@ export const AnalyticsPage: React.FC = () => {
           <div>
             <label className="fb-label">Area Filter</label>
             <select value={area} onChange={(e) => setArea(e.target.value)} className="fb-input">
-              <option value="">All Bengaluru Areas</option>
+              <option value="">All Cities & Regions</option>
               {(forecast?.available_areas || []).map((a) => (
                 <option key={a} value={a}>{a}</option>
               ))}

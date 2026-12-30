@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { DonationCard } from '../components/DonationCard';
-import { LiveMap } from '../components/LiveMap';
+import { LocationPicker, GeoSelection } from '../components/LocationPicker';
 import { QrBadge } from '../components/QrBadge';
 import { api, extractErrorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -42,9 +42,12 @@ export const DonorDashboard: React.FC = () => {
   const [servings, setServings] = useState(45);
   const [preparedAt, setPreparedAt] = useState(() => toLocalDateTimeInput(-0.5));
   const [expiresAt, setExpiresAt] = useState(() => toLocalDateTimeInput(5));
-  const [pickupAddress, setPickupAddress] = useState(user?.address || '80 Feet Road, Koramangala');
-  const [lat, setLat] = useState(user?.latitude || 12.9352);
-  const [lon, setLon] = useState(user?.longitude || 77.6245);
+  const [location, setLocation] = useState<GeoSelection>({
+    city: user?.city || 'Delhi',
+    address: user?.address || '',
+    latitude: user?.latitude || 28.6139,
+    longitude: user?.longitude || 77.209,
+  });
   const [storageNotes, setStorageNotes] = useState('Keep covered and insulated');
   const [imageUrl, setImageUrl] = useState('');
   const [uploadingImg, setUploadingImg] = useState(false);
@@ -106,10 +109,10 @@ export const DonorDashboard: React.FC = () => {
         servings_count: Number(servings),
         prepared_at: new Date(preparedAt).toISOString(),
         expires_at: new Date(expiresAt).toISOString(),
-        pickup_address: pickupAddress,
-        city: user?.city || 'Bengaluru',
-        latitude: Number(lat),
-        longitude: Number(lon),
+        pickup_address: location.address || location.city,
+        city: location.city || user?.city || 'India',
+        latitude: Number(location.latitude),
+        longitude: Number(location.longitude),
         image_url: imageUrl,
         storage_notes: storageNotes,
       });
@@ -386,25 +389,13 @@ export const DonorDashboard: React.FC = () => {
                 </div>
               </div>
 
-              {/* Interactive Location Picker */}
-              <div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <label className="fb-label mb-0">Pickup Address & Pin (Click map to adjust)</label>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-ink-500 tabular-nums">
-                    <MapPin className="h-3 w-3 text-emeraldBrand-600" /> {lat.toFixed(4)}, {lon.toFixed(4)}
-                  </span>
-                </div>
-                <input required value={pickupAddress} onChange={(e) => setPickupAddress(e.target.value)} className="fb-input mb-2.5" />
-                <LiveMap
-                  height="220px"
-                  zoom={13}
-                  selectedLocation={[lat, lon]}
-                  onSelectLocation={(newLat, newLon) => {
-                    setLat(newLat);
-                    setLon(newLon);
-                  }}
-                />
-              </div>
+              {/* Universal Location Picker */}
+              <LocationPicker
+                value={location}
+                onChange={setLocation}
+                mapHeight="230px"
+                label="Pickup Location (Search any city, pincode, or click map)"
+              />
 
               <div className="flex justify-end gap-2.5 pt-2">
                 <button type="button" onClick={() => setShowCreate(false)} className="fb-btn-secondary">

@@ -364,7 +364,7 @@ export const LandingPage: React.FC = () => {
             <ul className="mt-3 space-y-2.5 text-sm text-ink-500">
               <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-emeraldBrand-600" /> hello@thefoodbridge.org</li>
               <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-emeraldBrand-600" /> +91 80 4123 9900</li>
-              <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-emeraldBrand-600" /> Bengaluru, Karnataka</li>
+              <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-emeraldBrand-600" /> Pan-India & Global Network</li>
             </ul>
           </div>
         </div>

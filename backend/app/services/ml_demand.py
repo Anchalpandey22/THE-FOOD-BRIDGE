@@ -162,7 +162,8 @@ def predict_food_demand(
     pipe: Pipeline = artifact["pipeline"]
 
     df = _load_training_dataframe(db)
-    target_areas = [area] if area and area in AREAS else AREAS
+    area_label = area.strip() if area and area.strip() else None
+    target_areas = [area_label] if area_label else AREAS
     target_categories = [category] if category and category in CATEGORIES else CATEGORIES
 
     today = date.today()
@@ -275,8 +276,8 @@ def predict_food_demand(
             if artifact["is_synthetic_data"]
             else "Model trained on live platform historical data."
         ),
-        "filters": {"days_ahead": days_ahead, "area": area or "all", "category": category or "all"},
-        "available_areas": AREAS,
+        "filters": {"days_ahead": days_ahead, "area": area_label or "all", "category": category or "all"},
+        "available_areas": sorted(list(set(AREAS + ["Delhi", "Mumbai", "Lucknow", "Hyderabad", "Pune", "Jaipur", "Kolkata", "Chennai"]))),
         "available_categories": CATEGORIES,
         "summary": {
             "total_predicted_demand_kg": total_predicted_kg,

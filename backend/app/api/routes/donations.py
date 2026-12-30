@@ -107,6 +107,7 @@ def list_donations(
     food_type: Optional[str] = Query(default=None),
     min_quantity_kg: Optional[float] = Query(default=None),
     max_distance_km: Optional[float] = Query(default=None),
+    city: Optional[str] = Query(default=None),
     include_expired: bool = Query(default=False),
     lat: Optional[float] = Query(default=None),
     lon: Optional[float] = Query(default=None),
@@ -129,6 +130,8 @@ def list_donations(
         query = query.filter(FoodDonation.food_type == food_type)
     if min_quantity_kg is not None:
         query = query.filter(FoodDonation.quantity_kg >= min_quantity_kg)
+    if city and city.strip():
+        query = query.filter(FoodDonation.city.ilike(f"%{city.strip()}%"))
 
     donations = query.order_by(FoodDonation.created_at.desc()).all()
 

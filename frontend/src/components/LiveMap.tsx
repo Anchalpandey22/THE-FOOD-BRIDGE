@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, Polyline, useMapEvents } from 'react-leaflet';
+import React, { useMemo, useEffect } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import { Navigation } from 'lucide-react';
 import { Donation } from '../types';
@@ -20,12 +20,12 @@ function makePin(color: string, label: string) {
   });
 }
 
-const PIN_FOOD_GREEN = makePin('#0B6B4F', 'F');
-const PIN_FOOD_ORANGE = makePin('#D9772B', 'F');
+const PIN_FOOD_GREEN = makePin('#0E5A43', 'F');
+const PIN_FOOD_ORANGE = makePin('#D65F27', 'F');
 const PIN_FOOD_RED = makePin('#C0392B', '!');
 const PIN_DONOR = makePin('#1E3A2F', 'D');
 const PIN_NGO = makePin('#2563EB', 'N');
-const PIN_USER = makePin('#0F172A', '★');
+const PIN_USER = makePin('#0F221A', '★');
 
 interface RoutePair {
   id: number | string;
@@ -38,6 +38,7 @@ interface LiveMapProps {
   center?: [number, number];
   zoom?: number;
   height?: string;
+  fitBoundsPoints?: Array<[number, number]>;
   donors?: Array<{ id: number; name: string; type: string; address: string; latitude: number; longitude: number }>;
   ngos?: Array<{ id: number; name: string; type: string; verification_status?: string; address: string; latitude: number; longitude: number; capacity_servings?: number }>;
   donations?: Donation[];
@@ -46,7 +47,7 @@ interface LiveMapProps {
   onSelectLocation?: (lat: number, lon: number) => void;
 }
 
-const LocationPicker: React.FC<{ onPick: (lat: number, lon: number) => void }> = ({ onPick }) => {
+const LocationPickerEvents: React.FC<{ onPick: (lat: number, lon: number) => void }> = ({ onPick }) => {
   useMapEvents({
     click(e) {
       onPick(Number(e.latlng.lat.toFixed(5)), Number(e.latlng.lng.toFixed(5)));
@@ -55,10 +56,38 @@ const LocationPicker: React.FC<{ onPick: (lat: number, lon: number) => void }> =
   return null;
 };
 
+const MapViewportController: React.FC<{
+  center: [number, number];
+  zoom: number;
+  fitPoints?: Array<[number, number]>;
+}> = ({ center, zoom, fitPoints }) => {
+  const map = useMap();
+  const centerKey = `${center[0].toFixed(4)},${center[1].toFixed(4)},${zoom}`;
+  const fitKey = fitPoints && fitPoints.length > 0 ? `${fitPoints.length}-${fitPoints[0][0].toFixed(2)}` : '';
+
+  useEffect(() => {
+    if (fitPoints && fitPoints.length >= 2) {
+      const bounds = L.latLngBounds(fitPoints);
+      map.fitBounds(bounds, { padding: [48, 48], maxZoom: 13 });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitKey]);
+
+  useEffect(() => {
+    if (!fitPoints || fitPoints.length < 2) {
+      map.flyTo(center, zoom, { duration: 0.7 });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [centerKey]);
+
+  return null;
+};
+
 export const LiveMap: React.FC<LiveMapProps> = ({
-  center = [12.956, 77.625],
-  zoom = 12,
+  center = [22.9734, 78.6569], // Center of India default when showing multi-city view
+  zoom = 5,
   height = '420px',
+  fitBoundsPoints,
   donors = [],
   ngos = [],
   donations = [],
@@ -67,22 +96,25 @@ export const LiveMap: React.FC<LiveMapProps> = ({
   onSelectLocation,
 }) => {
   const mapCenter = useMemo<[number, number]>(() => selectedLocation || center, [center, selectedLocation]);
+  const effectiveZoom = selectedLocation ? Math.max(zoom, 12) : zoom;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-cream-300 bg-white shadow-card" style={{ height }}>
-      <MapContainer center={mapCenter} zoom={zoom} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
+      <MapContainer center={mapCenter} zoom={effectiveZoom} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {onSelectLocation && <LocationPicker onPick={onSelectLocation} />}
+        <MapViewportController center={mapCenter} zoom={effectiveZoom} fitPoints={fitBoundsPoints} />
+
+        {onSelectLocation && <LocationPickerEvents onPick={onSelectLocation} />}
 
         {selectedLocation && (
           <Marker position={selectedLocation} icon={PIN_USER}>
             <Popup>
               <div className="text-xs font-semibold text-ink-900">
-                Selected pickup location
+                Selected location
                 <div className="font-normal text-ink-500">
                   {selectedLocation[0].toFixed(4)}, {selectedLocation[1].toFixed(4)}
                 </div>
@@ -129,7 +161,7 @@ export const LiveMap: React.FC<LiveMapProps> = ({
               <Popup>
                 <div className="min-w-[190px] text-xs">
                   <div className="text-[10px] font-bold uppercase tracking-wide text-harvest-600">
-                    {formatCategory(don.category)} · {don.quantity_kg} kg
+                    {formatCategory(don.category)} · {don.quantity_kg} kg · {don.city}
                   </div>
                   <div className="mt-0.5 font-bold text-ink-900">{don.title}</div>
                   <div className="text-ink-500">{don.donor_name}</div>
@@ -152,7 +184,7 @@ export const LiveMap: React.FC<LiveMapProps> = ({
           <Polyline
             key={r.id}
             positions={[r.from, r.to]}
-            pathOptions={{ color: '#0B6B4F', weight: 4, dashArray: '8, 8', opacity: 0.85 }}
+            pathOptions={{ color: '#0E5A43', weight: 4, dashArray: '8, 8', opacity: 0.85 }}
           />
         ))}
       </MapContainer>

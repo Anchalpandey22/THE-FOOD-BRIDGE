@@ -14,6 +14,7 @@ from app.api.routes import (
     deliveries,
     donations,
     feedback,
+    geo,
     matching,
     ngos,
     notifications,
@@ -70,6 +71,7 @@ app.include_router(verification.router, prefix=API_PREFIX)
 app.include_router(notifications.router, prefix=API_PREFIX)
 app.include_router(analytics.router, prefix=API_PREFIX)
 app.include_router(feedback.router, prefix=API_PREFIX)
+app.include_router(geo.router, prefix=API_PREFIX)
 app.include_router(admin.router, prefix=API_PREFIX)
 
 

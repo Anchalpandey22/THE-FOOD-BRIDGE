@@ -33,11 +33,16 @@ def _now() -> datetime:
 def seed_demo_data(db: Session) -> bool:
     """Idempotently populate demo accounts, donations, deliveries, analytics, and ML training data."""
     if db.query(User).count() > 0:
-        # Ensure ML artifact exists even on restart
+        # Ensure ML artifact and pan-India demo locations exist even on restart
         try:
             from app.services.ml_demand import MODEL_PATH
             if not MODEL_PATH.exists() and db.query(HistoricalDemandRecord).count() >= 30:
                 train_demand_model(db)
+        except Exception:
+            pass
+        try:
+            from app.services.seed_multicity import ensure_multicity_demo_data
+            ensure_multicity_demo_data(db)
         except Exception:
             pass
         return False
@@ -411,6 +416,11 @@ def seed_demo_data(db: Session) -> bool:
     # Train initial Scikit-learn demand prediction model
     try:
         train_demand_model(db)
+    except Exception:
+        pass
+    try:
+        from app.services.seed_multicity import ensure_multicity_demo_data
+        ensure_multicity_demo_data(db)
     except Exception:
         pass
     return True

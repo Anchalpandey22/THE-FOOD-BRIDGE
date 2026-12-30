@@ -4,6 +4,7 @@ import { Layout } from '../components/Layout';
 import { api, extractErrorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../components/ui/Toast';
+import { LocationPicker, GeoSelection } from '../components/LocationPicker';
 
 export const ProfilePage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -11,8 +12,12 @@ export const ProfilePage: React.FC = () => {
 
   const [fullName, setFullName] = useState(user?.full_name || '');
   const [phone, setPhone] = useState(user?.phone || '');
-  const [address, setAddress] = useState(user?.address || '');
-  const [city, setCity] = useState(user?.city || 'Bengaluru');
+  const [location, setLocation] = useState<GeoSelection>({
+    city: user?.city || 'Delhi',
+    address: user?.address || '',
+    latitude: user?.latitude || 28.6139,
+    longitude: user?.longitude || 77.209,
+  });
   const [orgName, setOrgName] = useState(
     user?.donor_profile?.organization_name || user?.ngo_profile?.organization_name || '',
   );
@@ -29,8 +34,10 @@ export const ProfilePage: React.FC = () => {
       await api.put('/auth/profile', {
         full_name: fullName,
         phone,
-        address,
-        city,
+        address: location.address,
+        city: location.city,
+        latitude: location.latitude,
+        longitude: location.longitude,
         organization_name: orgName || undefined,
         daily_need_kg: user?.role === 'ngo' ? Number(dailyNeedKg) : undefined,
         capacity_servings: user?.role === 'ngo' ? Number(capacityServings) : undefined,
@@ -63,13 +70,8 @@ export const ProfilePage: React.FC = () => {
               <label className="fb-label">Phone</label>
               <input value={phone} onChange={(e) => setPhone(e.target.value)} className="fb-input" />
             </div>
-            <div>
-              <label className="fb-label">City</label>
-              <input value={city} onChange={(e) => setCity(e.target.value)} className="fb-input" />
-            </div>
             <div className="sm:col-span-2">
-              <label className="fb-label">Address</label>
-              <input value={address} onChange={(e) => setAddress(e.target.value)} className="fb-input" />
+              <LocationPicker value={location} onChange={setLocation} mapHeight="220px" />
             </div>
 
             {(user?.role === 'donor' || user?.role === 'ngo') && (
