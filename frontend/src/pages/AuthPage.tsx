@@ -103,9 +103,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
   ];
 
   return (
-    <div className="min-h-screen bg-cream-100 lg:grid lg:grid-cols-12">
+    <div className="min-h-screen lg:grid lg:grid-cols-12">
       {/* Left Brand Panel */}
-      <div className="relative hidden overflow-hidden bg-emeraldBrand-800 p-12 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
+      <div className="bg-forest-texture relative hidden overflow-hidden p-12 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
         <BrandLogo to="/" dark />
         <div className="relative z-10 my-auto py-10">
           <h2 className="font-display text-4xl font-extrabold leading-tight">

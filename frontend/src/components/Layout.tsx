@@ -112,15 +112,15 @@ export const Layout: React.FC<LayoutProps> = ({ title, subtitle, children }) => 
   };
 
   return (
-    <div className="min-h-screen bg-cream-100 flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-cream-300 bg-white">
-        <div className="flex h-16 items-center px-5 border-b border-cream-200">
-          <BrandLogo to="/" />
+    <div className="min-h-screen flex">
+      {/* Desktop Sidebar — Rich Deep Forest Texture */}
+      <aside className="bg-forest-texture hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-emeraldBrand-900/60 text-white shadow-xl">
+        <div className="flex h-16 items-center px-5 border-b border-white/10">
+          <BrandLogo to="/" dark />
         </div>
 
         <nav className="flex-1 space-y-1 px-3 py-5">
-          <div className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-ink-400">
+          <div className="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-emeraldBrand-200/75">
             Workspace
           </div>
           {navItems.map((item) => {
@@ -132,37 +132,37 @@ export const Layout: React.FC<LayoutProps> = ({ title, subtitle, children }) => 
                 to={item.to}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                   active
-                    ? 'bg-emeraldBrand-50 text-emeraldBrand-700'
-                    : 'text-ink-500 hover:bg-cream-100 hover:text-ink-900'
+                    ? 'bg-cream-50 text-emeraldBrand-800 shadow-sm'
+                    : 'text-emeraldBrand-100/85 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={`h-4 w-4 ${active ? 'text-harvest-500' : ''}`} />
                 {item.label}
               </Link>
             );
           })}
           <Link
             to="/"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-500 transition hover:bg-cream-100 hover:text-ink-900"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-emeraldBrand-100/85 transition hover:bg-white/10 hover:text-white"
           >
             <LayoutDashboard className="h-4 w-4" />
             Public Home
           </Link>
         </nav>
 
-        <div className="border-t border-cream-200 p-4">
+        <div className="border-t border-white/10 p-4">
           {user && (
-            <div className="mb-3 rounded-xl bg-cream-50 p-3">
-              <div className="truncate text-sm font-bold text-ink-900">{user.full_name}</div>
-              <div className="truncate text-xs text-ink-500">{user.email}</div>
-              <span className="mt-2 inline-flex rounded-full bg-emeraldBrand-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emeraldBrand-800">
+            <div className="mb-3 rounded-xl border border-white/10 bg-white/10 p-3 backdrop-blur-sm">
+              <div className="truncate text-sm font-bold text-white">{user.full_name}</div>
+              <div className="truncate text-xs text-emeraldBrand-100/80">{user.email}</div>
+              <span className="mt-2 inline-flex rounded-full bg-harvest-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                 {user.role}
               </span>
             </div>
           )}
           <button
             onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-cream-300 px-3 py-2 text-sm font-semibold text-ink-700 transition hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-sm font-semibold text-white transition hover:bg-rose-500/90 hover:border-rose-400"
           >
             <LogOut className="h-4 w-4" />
             Sign out
@@ -211,7 +211,7 @@ export const Layout: React.FC<LayoutProps> = ({ title, subtitle, children }) => 
 
       {/* Main Content */}
       <div className="flex-1 lg:pl-64 min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-cream-300/80 bg-cream-100/90 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-cream-300/80 bg-cream-50/80 px-4 sm:px-6 lg:px-8 backdrop-blur-xl">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}

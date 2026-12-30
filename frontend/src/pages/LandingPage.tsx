@@ -57,9 +57,10 @@ export const LandingPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cream-100 text-ink-900">
+    <div className="min-h-screen text-ink-900">
       {/* Navbar */}
-      <header className="sticky top-0 z-40 border-b border-cream-300/70 bg-cream-100/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-cream-300/80 bg-cream-50/80 backdrop-blur-xl">
+        <div className="h-[2px] w-full bg-gradient-to-r from-emeraldBrand-600 via-emeraldBrand-400 to-harvest-500" />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo to="/" />
           <nav className="hidden items-center gap-7 text-sm font-medium text-ink-700 md:flex">
@@ -89,17 +90,19 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-cream-300/70 bg-cream-50">
+      <section className="bg-hero-texture relative overflow-hidden border-b border-cream-300/80">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emeraldBrand-200 bg-emeraldBrand-50 px-3.5 py-1 text-xs font-semibold text-emeraldBrand-800">
-              <Sparkles className="h-3.5 w-3.5 text-emeraldBrand-600" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-emeraldBrand-200/90 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-emeraldBrand-800 shadow-sm backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-harvest-500" />
               AI-Assisted Surplus Food Redistribution Platform
             </div>
 
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink-900 sm:text-5xl lg:text-[62px]">
               Bridging Extra Food to{' '}
-              <span className="text-emeraldBrand-600">Empty Plates.</span>
+              <span className="bg-gradient-to-r from-emeraldBrand-700 via-emeraldBrand-500 to-harvest-500 bg-clip-text text-transparent">
+                Empty Plates.
+              </span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-500 sm:text-lg">
@@ -133,25 +136,27 @@ export const LandingPage: React.FC = () => {
 
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="overflow-hidden rounded-3xl border border-cream-300 bg-white shadow-cardHover">
-                <img
-                  src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
-                  alt="Volunteers packing fresh surplus food for community distribution"
-                  className="h-80 w-full object-cover sm:h-96"
-                />
-                <div className="p-5 bg-white">
-                  <div className="flex items-center justify-between">
+              <div className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-gradient-to-br from-emeraldBrand-200/50 via-cream-200/40 to-harvest-200/50 blur-[1px]" />
+              <div className="relative overflow-hidden rounded-3xl border border-white/90 bg-[#FFFDFA] p-2 shadow-cardHover">
+                <div className="relative overflow-hidden rounded-2xl">
+                  <img
+                    src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
+                    alt="Volunteers packing fresh surplus food for community distribution"
+                    className="h-80 w-full object-cover sm:h-96"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-900/60 via-ink-900/10 to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/30 bg-white/85 px-3.5 py-2.5 backdrop-blur-md">
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wide text-emeraldBrand-700">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-emeraldBrand-700">
                         Live Redistribution Network
                       </div>
-                      <div className="mt-0.5 font-display text-lg font-bold text-ink-900">
+                      <div className="font-display text-sm font-extrabold text-ink-900">
                         {impact ? `${impact.totals.active_donations_live} active listings` : 'Real-time dispatch'} ready now
                       </div>
                     </div>
-                    <div className="rounded-xl bg-harvest-50 px-3 py-2 text-right">
-                      <div className="text-[10px] font-bold uppercase text-harvest-700">Avg Rescue</div>
-                      <div className="font-display text-sm font-extrabold text-harvest-700">&lt; 45 min</div>
+                    <div className="rounded-lg bg-harvest-500 px-2.5 py-1.5 text-right text-white shadow-sm">
+                      <div className="text-[9px] font-bold uppercase opacity-90">Avg Rescue</div>
+                      <div className="font-display text-xs font-extrabold">&lt; 45 min</div>
                     </div>
                   </div>
                 </div>
@@ -162,10 +167,13 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Live Statistics Strip */}
-      <section className="border-b border-cream-300/70 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {stats.map((s) => (
-            <div key={s.label} className="border-l-2 border-emeraldBrand-600/25 pl-4">
+      <section className="border-b border-cream-300/80 bg-[#FFFDFA]/90 backdrop-blur-sm">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-11 sm:px-6 lg:grid-cols-4 lg:px-8">
+          {stats.map((s, idx) => (
+            <div
+              key={s.label}
+              className={`border-l-[3px] pl-4 ${idx % 2 === 0 ? 'border-emeraldBrand-500' : 'border-harvest-500'}`}
+            >
               <div className="font-display text-2xl font-extrabold text-ink-900 sm:text-3xl tabular-nums">
                 {s.value}
               </div>
@@ -217,7 +225,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="border-y border-cream-300/70 bg-white py-20">
+      <section id="how-it-works" className="bg-linen-band border-y border-cream-300/80 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <div className="text-xs font-bold uppercase tracking-widest text-harvest-600">How It Works</div>
@@ -232,10 +240,12 @@ export const LandingPage: React.FC = () => {
               { step: '02', title: 'AI Smart Match', desc: 'Our weighted scoring engine ranks nearby verified NGOs by proximity, category, capacity, and urgency.' },
               { step: '03', title: 'Claim & Dispatch', desc: 'An NGO accepts the donation; the closest available volunteer with enough capacity is auto-assigned.' },
               { step: '04', title: 'Verify & Measure', desc: 'Pickup and delivery are verified via QR/OTP codes. Impact metrics and carbon savings update instantly.' },
-            ].map((s) => (
-              <div key={s.step} className="relative rounded-2xl border border-cream-300 bg-cream-50 p-6">
-                <span className="font-display text-3xl font-extrabold text-emeraldBrand-600/25">{s.step}</span>
-                <h3 className="mt-3 font-display text-lg font-bold text-ink-900">{s.title}</h3>
+            ].map((s, idx) => (
+              <div key={s.step} className="fb-card group relative p-6 transition duration-200 hover:-translate-y-1 hover:shadow-cardHover">
+                <span className={`inline-flex h-9 w-11 items-center justify-center rounded-xl font-display text-sm font-extrabold text-white shadow-sm ${idx % 2 === 0 ? 'bg-emeraldBrand-700' : 'bg-harvest-500'}`}>
+                  {s.step}
+                </span>
+                <h3 className="mt-4 font-display text-lg font-bold text-ink-900">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-500">{s.desc}</p>
               </div>
             ))}
@@ -276,7 +286,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Impact Section */}
-      <section id="impact" className="bg-emeraldBrand-800 py-20 text-white">
+      <section id="impact" className="bg-forest-texture py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">

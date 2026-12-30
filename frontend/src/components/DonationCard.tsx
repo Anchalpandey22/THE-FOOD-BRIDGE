@@ -28,7 +28,7 @@ export const DonationCard: React.FC<DonationCardProps> = ({
 
   return (
     <article
-      className={`fb-card group flex flex-col overflow-hidden transition duration-200 hover:shadow-cardHover ${
+      className={`fb-card group flex flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-cardHover ${
         isExpired ? 'opacity-80' : ''
       }`}
     >

@@ -8,14 +8,51 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 
+  body {
+    background-color: #F5EFE4;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(24, 122, 92, 0.055) 0px, transparent 48%),
+      radial-gradient(at 100% 10%, rgba(214, 95, 39, 0.06) 0px, transparent 45%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
   h1, h2, h3, h4, h5 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Tactile editorial surface textures */
+.bg-hero-texture {
+  background-color: #FBF7F0;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(24, 122, 92, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(214, 95, 39, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 76% 85%, rgba(14, 90, 67, 0.07) 0%, transparent 38%),
+    radial-gradient(rgba(15, 34, 26, 0.075) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 200px 200px;
+}
+
+.bg-forest-texture {
+  background-color: #083628;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(46, 143, 105, 0.38) 0%, transparent 48%),
+    radial-gradient(circle at 92% 85%, rgba(214, 95, 39, 0.24) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 24px 24px, 200px 200px;
+}
+
+.bg-linen-band {
+  background-color: #FCF9F3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C8B9A1' fill-opacity='0.14'%3E%3Cpath d='M0 39h40v1H0zM39 0v40h1V0z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Clean custom scrollbar */
@@ -24,14 +61,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: #F5EFE4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D1C5B0;
+  background: #C8B9A1;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8A98E;
+  background: #A9977C;
 }
 
 /* Subtle leaflet container polish */
@@ -49,7 +86,7 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -57,30 +94,30 @@
   }
 }
 .animate-fade-in-up {
-  animation: fadeInUp 0.4s ease-out both;
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Inputs & focus states */
 .fb-input {
-  @apply w-full rounded-xl border border-cream-300 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-emeraldBrand-600 focus:outline-none focus:ring-2 focus:ring-emeraldBrand-100;
+  @apply w-full rounded-xl border border-cream-300 bg-[#FFFDFA] px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 shadow-[inset_0_1px_2px_rgba(15,34,26,0.03)] transition focus:border-emeraldBrand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldBrand-100;
 }
 
 .fb-label {
-  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500;
+  @apply mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-500;
 }
 
 .fb-btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldBrand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emeraldBrand-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-emeraldBrand-500 to-emeraldBrand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-btn transition duration-200 hover:-translate-y-0.5 hover:from-emeraldBrand-600 hover:to-emeraldBrand-700 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 .fb-btn-accent {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-harvest-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-harvest-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-harvest-400 to-harvest-500 px-4 py-2.5 text-sm font-semibold text-white shadow-btnWarm transition duration-200 hover:-translate-y-0.5 hover:from-harvest-500 hover:to-harvest-600 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 .fb-btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cream-300 bg-white px-4 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-cream-50 hover:border-cream-400 disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cream-300 bg-[#FFFDFA]/90 px-4 py-2.5 text-sm font-semibold text-ink-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(15,34,26,0.04)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-cream-400 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 .fb-card {
-  @apply rounded-2xl border border-cream-300/80 bg-white shadow-card;
+  @apply rounded-2xl border border-cream-300/85 bg-[#FFFDFA]/95 shadow-card backdrop-blur-sm;
 }
